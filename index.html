@@ -1,0 +1,308 @@
+
+
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>莊來福老爸記帳本</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, "Microsoft JhengHei", sans-serif;
+    background: #ecf0d1;
+    text-align: center;
+}
+
+/* 頁首 */
+header {
+    background: #f58403;
+    color: rgb(25, 13, 161);
+    padding: 35px 15px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+/* 主要內容 */
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 45px 20px;
+}
+
+h2 {
+    color: #294b70;
+}
+
+/* 按鈕 */
+.albums {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.album {
+    display: block;
+    width: 230px;
+    padding: 40px 15px;
+    background: rgb(236, 223, 103);
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #ccc;
+
+    color: #294b70;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.album:hover {
+    background: #dceaf8;
+    transform: translateY(-6px);
+}
+
+/* 頁尾 */
+footer {
+    margin-top: 80px;
+    padding: 20px;
+    background: #fc7804;
+    color: rgb(35, 4, 189);
+    overflow: hidden;
+}
+
+/* 跑馬燈 */
+.marquee {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.marquee h3 {
+    display: inline-block;
+    margin: 10px 0;
+    font-size: 22px;
+}
+
+/* 右下角數位時鐘 */
+.clock-card {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000;
+    padding: 0.85rem 1.25rem;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(12px);
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    text-align: center;
+    color: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+}
+
+.date-row {
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    color: #cbd5e1;
+    margin-bottom: 0.25rem;
+}
+
+.time-row {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 18px rgba(56, 189, 248, 0.3);
+}
+
+.seconds {
+    color: #38bdf8;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+
+    .clock-card {
+        right: 12px;
+        bottom: 12px;
+        padding: 0.65rem 0.95rem;
+    }
+
+    .date-row {
+        font-size: 0.7rem;
+    }
+
+    .time-row {
+        font-size: 1.2rem;
+    }
+
+    .marquee h3 {
+        font-size: 18px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 頁首 -->
+<header>
+    <h1>記帳本</h1>
+    <h1>歡迎兄姊瀏覽帳目</h1>
+    <h1>祝福大家2027新年快樂</h1>
+</header>
+
+<!-- 主要內容 -->
+<div class="container">
+
+    <h2>請選擇按鈕</h2>
+
+    <h3>點選下方按鈕進入瀏覽</h3>
+
+    <div class="albums">
+
+        <a class="album"
+           href="gallery.html?album=album1">
+           🖼️ 郵局存簿
+        </a>
+
+        <a class="album"
+           href="gallery.html?album=album2">
+           🌄 農會存簿
+        </a>
+
+        <a class="album"
+           href="gallery.html?album=album3">
+           🌸 其它
+        </a>
+
+    </div>
+
+</div>
+
+<!-- 頁尾跑馬燈 -->
+<footer>
+
+    <div class="marquee">
+        <h3 id="marquee1">
+            　祝福大家身體健康、大吉大利、平安順心！
+        </h3>
+    </div>
+
+    <div class="marquee">
+        <h3 id="marquee2">
+            © 2026.12.31莊逸群敬上🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊
+        </h3>
+    </div>
+
+</footer>
+
+<!-- 右下角數位時鐘 -->
+<aside class="clock-card" aria-live="polite">
+
+    <div id="date" class="date-row">
+        ----/--/--
+    </div>
+
+    <div class="time-row">
+        <span id="hm">--:--</span>
+        <span class="seconds">:<span id="sec">--</span></span>
+    </div>
+
+</aside>
+
+<script>
+
+/* =========================
+   文字跑馬燈
+========================= */
+
+// 跑馬燈函數
+function startMarquee(id) {
+
+    setInterval(function() {
+
+        // 取得欄位內容
+        let str = document.getElementById(id).innerHTML;
+
+        // 取得第一個字
+        let first = str.substring(0, 1);
+
+        // 第一個字移到最後面
+        str = str.substring(1) + first;
+
+        // 更新文字內容
+        document.getElementById(id).innerHTML = str;
+
+    }, 200);
+
+}
+
+// 啟動兩條跑馬燈
+startMarquee("marquee1");
+startMarquee("marquee2");
+
+
+/* =========================
+   數位時鐘
+========================= */
+
+const dateEl = document.getElementById("date");
+const hmEl = document.getElementById("hm");
+const secEl = document.getElementById("sec");
+
+function pad2(num) {
+    return String(num).padStart(2, "0");
+}
+
+function updateClock() {
+
+    const now = new Date();
+
+    const year = now.getFullYear();
+    const month = pad2(now.getMonth() + 1);
+    const day = pad2(now.getDate());
+
+    const weekday = now.toLocaleDateString(
+        "zh-TW",
+        { weekday: "short" }
+    );
+
+    dateEl.textContent =
+        `${year} 年 ${month} 月 ${day} 日（${weekday}）`;
+
+    hmEl.textContent =
+        `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+
+    secEl.textContent = pad2(now.getSeconds());
+
+}
+
+// 啟動時鐘
+updateClock();
+
+setInterval(updateClock, 1000);
+
+</script>
+
+</body>
+</html>
