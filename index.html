@@ -157,6 +157,7 @@ footer {
     .marquee h3 {
         font-size: 18px;
     }
+
 }
 
 </style>
@@ -203,15 +204,11 @@ footer {
 <footer>
 
     <div class="marquee">
-        <h3 id="marquee1">
-            　祝福大家身體健康、大吉大利、平安順心！
-        </h3>
+        <h3 id="marquee1">祝福大家身體健康、大吉大利、平安順心！</h3>
     </div>
 
     <div class="marquee">
-        <h3 id="marquee2">
-            © 2026.12.31莊逸群敬上🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊
-        </h3>
+        <h3 id="marquee2">© 2026.12.31 莊逸群敬上 🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊</h3>
     </div>
 
 </footer>
@@ -241,17 +238,23 @@ function startMarquee(id) {
 
     setInterval(function() {
 
-        // 取得欄位內容
-        let str = document.getElementById(id).innerHTML;
+        // 取得 HTML 元素
+        let box = document.getElementById(id);
 
-        // 取得第一個字
-        let first = str.substring(0, 1);
+        // 取得欄位文字內容
+        let str = box.textContent;
 
-        // 第一個字移到最後面
-        str = str.substring(1) + first;
+        // 將文字轉成字元陣列
+        let arr = Array.from(str);
+
+        // 取得第一個字元
+        let first = arr.shift();
+
+        // 第一個字元移到最後面
+        arr.push(first);
 
         // 更新文字內容
-        document.getElementById(id).innerHTML = str;
+        box.textContent = arr.join("");
 
     }, 200);
 
@@ -266,14 +269,17 @@ startMarquee("marquee2");
    數位時鐘
 ========================= */
 
+// 取得 HTML 元素
 const dateEl = document.getElementById("date");
 const hmEl = document.getElementById("hm");
 const secEl = document.getElementById("sec");
 
+// 不足兩位數補 0
 function pad2(num) {
     return String(num).padStart(2, "0");
 }
 
+// 更新時間
 function updateClock() {
 
     const now = new Date();
@@ -297,9 +303,10 @@ function updateClock() {
 
 }
 
-// 啟動時鐘
+// 啟動數位時鐘
 updateClock();
 
+// 每秒更新一次
 setInterval(updateClock, 1000);
 
 </script>
